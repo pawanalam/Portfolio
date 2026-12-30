@@ -42,7 +42,7 @@ const projects = [
 export default function Projects() {
   return (
     <section className="section section-anchor" id="projects">
-      <div className="container">
+      <div className="container projects-container">
         <div className="section-intro section-intro-row">
           <div>
             <p className="eyebrow">Selected work</p>
@@ -66,25 +66,27 @@ export default function Projects() {
               </div>
               <h3>{project.title}</h3>
               <p className="project-description">{project.description}</p>
-              <div className="project-tags">
-                {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+              <div className="project-skills">
+                <span className="project-skills-label">Skills used</span>
+                <div className="project-tags">
+                  {project.technologies.map((technology) => <span key={technology}>{technology}</span>)}
+                </div>
               </div>
               <div className="project-links">
-                <a href={project.github} target="_blank" rel="noreferrer" title="Replace placeholder with the project repository">
+                <a className="project-button project-button-secondary" href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}>
                   <FiGithub /> GitHub <FiArrowUpRight className="link-arrow" />
                 </a>
                 {project.demo ? (
-                  <a href={project.demo} target="_blank" rel="noreferrer" title="Replace placeholder with the live project URL">
-                    <FiExternalLink /> Live demo <FiArrowUpRight className="link-arrow" />
+                  <a className="project-button project-button-primary" href={project.demo} target="_blank" rel="noreferrer" aria-label={`Open live demo of ${project.title}`}>
+                    <FiExternalLink /> Demo <FiArrowUpRight className="link-arrow" />
                   </a>
                 ) : (
-                  <span className="link-placeholder">No live demo</span>
+                  <span className="link-placeholder">Demo coming soon</span>
                 )}
               </div>
             </motion.article>
           ))}
         </div>
-        <p className="placeholder-note">Project links are placeholders—update the URLs in <code>src/components/Projects.jsx</code> before publishing.</p>
       </div>
     </section>
   );
